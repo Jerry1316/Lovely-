@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Chiyo ❤️</title>
+    <style>
+        /* --- GENERAL STYLES --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: #000;
+            color: #fff;
+            /* Scrolling allow chesam - Buttons cut avvakunda */
+            overflow-x: hidden;
+            overflow-y: auto; 
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        input[type="text"] {
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            border: 2px solid #ff4d6d;
+            background: transparent;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            width: 80%;
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px #ff4d6d;
+            transition: 0.3s;
+            margin: 10px; /* Buttons ki gap icham */
+        }
+        .btn:hover { transform: scale(1.1); }
+
+        .error-msg { color: red; display: none; margin-top: 10px; }
+
+        /* --- PAGES (Slides) --- */
+        .page {
+            display: none;
+            /* Height 100vh kakunda auto pettam, content batti perugutundi */
+            min-height: 100vh; 
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            padding-bottom: 120px; /* Space for Spotify Player */
+            box-sizing: border-box;
+            background: linear-gradient(to bottom, #1a0b0e, #000);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .page.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- PHOTO GALLERY --- */
+        .gallery {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Mobile lo photos kinda kinda vachela */
+        }
+
+        .gallery img {
+            width: 30%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.2rem; margin-bottom: 10px; }
+        p { font-size: 1.1rem; line-height: 1.5; max-width: 800px; color: #ddd; }
+
+        .nav-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 600px) {
+            /* Mobile lo Gallery Side Scroll */
+            .gallery { flex-wrap: nowrap; overflow-x: auto; justify-content: start; padding-bottom: 10px;}
+            .gallery img { min-width: 80vw; height: 350px; } /* Photos peddaga */
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+        }
+
+        .spotify-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 300px;
+            height: 80px;
+            background: #000;
+            border-radius: 12px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+        }
+        
+        @media (max-width: 600px) {
+            .spotify-player { width: 90%; left: 5%; bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 style="color:#ff4d6d">🔒 LOCKED FOR MY LOVE</h2>
+        <input type="text" id="passwordInput" placeholder="Password? (Hint: CHIYO)" oninput="playTypingSound()"> 
+        <button class="btn" onclick="checkPassword()">Unlock ❤️</button>
+        <p class="error-msg" id="errorMsg">Tappu password Bangaram! Try again.</p>
+    </div>
+
+    <div class="page active" id="page1">
+        <h1>FIRST MEET 💘💋💋</h1>
+        <div class="gallery">
+            <img src="photo1.jpg" alt="Img1">
+            <img src="photo2.jpg" alt="Img2">
+            <img src="photo3.jpg" alt="Img3">
+        </div>
+        <p>✨Idi oka chinna vishayam la start aindi, kani naa life ne marchesindi. Insta lo 'Hi' cheppadam nunchi, manam ikkada daka ravadam... adi oka magic✨🫀🫶🏻💘</p>
+        <div class="nav-buttons">
+            <button class="btn" onclick="nextPage(2)">Next Page ➡️</button>
+        </div>
+    </div>
+
+    <div class="page" id="page2">
+        <h1>SAD & LOVE 🥹💗💋</h1>
+        <div class="gallery">
+            <img src="photo4.jpg" alt="Img4">
+            <img src="photo5.jpg" alt="Img5">
+            <img src="photo6.jpg" alt="Img6">
+        </div>
+        <p>⚡Starting lo nuvvu respond avvaledu. Breakup pain lo unnav ani telisindi. Kani nenu fix ayya... "Ninnu mee parents kanna baga chuskuntano ledo telidu, kani andulo sagam aina chuskunta✨💕😚😘💋💋"</p>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevPage(1)">⬅️ Back</button>
+            <button class="btn" onclick="nextPage(3)">Next Page ➡️</button>
+        </div>
+    </div>
+
+    <div class="page" id="page3">
+        <h1>Waiting & Distance 🛤️</h1>
+        <div class="gallery">
+            <img src="photo7.jpg" alt="Img7">
+            <img src="photo8.jpg" alt="Img8">
+            <img src="photo9.jpg" alt="Img9">
+        </div>
+        <p>Nandyal to Tekkali (1000km). Kani naa love kosam aa distance em anipinchaledu. Prathi roju nee gurinchi alochistu, epudu kaluddama ani wait chesevadini✨💕😘😘💋💋.</p>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevPage(2)">⬅️ Back</button>
+            <button class="btn" onclick="nextPage(4)">Next Page ➡️</button>
+        </div>
+    </div>
+
+    <div class="page" id="page4">
+        <h1>The Reunion💕🕉️🛕</h1>
+        <div class="gallery">
+            <img src="photo10.jpg" alt="Img10">
+            <img src="photo11.jpg" alt="Img11">
+            <img src="photo12.jpg" alt="Img12">
+        </div>
+        <p>✨Shivayya Temple lo nuvvu naa cheyi pattukunna aa kshanam... "I Love You Too Nanna" ani nuvvu cheppina aa mata... Naa life lo best memory. Kastalu enni unna, wait chesthe prema dorukuthundi 🫶🏻🥹💓💌👣💋💋</p>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevPage(3)">⬅️ Back</button>
+            <button class="btn" onclick="nextPage(5)">Next Page ➡️</button>
+        </div>
+    </div>
+
+    <div class="page" id="page5">
+        <h1>Happy New Year My Love 🎉</h1>
+        <div class="gallery">
+            <img src="photo13.jpg" alt="Img13">
+            <img src="photo14.jpg" alt="Img14">
+            <img src="photo15.jpg" alt="Img15">
+        </div>
+        <p> MY DEAR WITHOUT YOU I CAN'T SURVIVE RAA MUMMY 🫴🏻💓. Mana madhya enni godavalu vachina ninnu asalu vadulukonu PELLAMAAAAA🫶🏻💘💋💋💋💋💋. Happy  New2026 🫰🏻😘💋💋💋</p>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevPage(4)">⬅️ Back</button>
+            <button class="btn" onclick="alert('I Love You Forever! ❤️')">I Love You ❤️</button>
+        </div>
+    </div>
+
+    <div class="spotify-player">
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX5q67ZpWyRrZ?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTypingSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = 800;
+            gain.gain.value = 0.05;
+            osc.start();
+            setTimeout(() => osc.stop(), 0.1);
+        }
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput").value;
+            if (input === "CHIYO@2008") {
+                document.getElementById("login-screen").style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById("login-screen").style.display = "none";
+                }, 1000);
+            } else {
+                document.getElementById("errorMsg").style.display = "block";
+            }
+        }
+
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            window.scrollTo(0, 0); // Page marina prathi sari top ki veltundi
+        }
+
+        function prevPage(pageNumber) {
+            nextPage(pageNumber);
+        }
+    </script>
+</body>
+</html>
